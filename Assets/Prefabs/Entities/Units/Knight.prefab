@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: affeec9c5f3b4097a71382611dce3507, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyUnit
-  UnitName: Knight
+  UnitName: Barracuda
   Health: 180
   Speed: 3
 --- !u!1 &3678754835492074767
