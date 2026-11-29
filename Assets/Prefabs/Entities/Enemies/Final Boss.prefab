@@ -170,6 +170,8 @@ MonoBehaviour:
     Amount: 0.15
   - Type: 4
     Amount: 0.25
+  - Type: 5
+    Amount: 0.2
   StunInterval: 6
   StunRadius: 6
   StunDuration: 1.5

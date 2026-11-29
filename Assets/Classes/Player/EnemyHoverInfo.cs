@@ -41,6 +41,10 @@ public class EnemyHoverInfo : MonoBehaviour
                 TooltipText.text += $"\nResists {DamageTypes.GetColoredName(resistance.Type)} {resistance.Amount * 100f:0}%";
             }
         }
+        if (enemy.PoisonTimeLeft > 0f)
+        {
+            TooltipText.text += $"\n<color=#B5E61D>Poisoned {enemy.PoisonDamage:0.#}/s</color>";
+        }
         if (enemy.SlowAmount > 0f)
         {
             TooltipText.text += $"\n<color=#99DDFF>Slowed {enemy.SlowAmount * 100f:0}%</color>";

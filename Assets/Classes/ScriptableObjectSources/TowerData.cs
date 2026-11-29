@@ -50,4 +50,7 @@ public class TowerUpgrade
     public int MoneyPerWave;
     // Seconds longer between two units, stronger units come less often
     public float SummonInterval;
+    // Extra poison damage per second and extra seconds it lasts
+    public float PoisonDamage;
+    public float PoisonDuration;
 }

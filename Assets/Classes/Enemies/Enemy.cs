@@ -18,6 +18,9 @@ public class Enemy : MonoBehaviour
     // Part of the speed taken away by slow towers, 0.5 = half as fast
     [HideInInspector] public float SlowAmount;
     [HideInInspector] public float SlowTimeLeft;
+    // Damage per second from a poison tower, and how long it still lasts
+    [HideInInspector] public float PoisonDamage;
+    [HideInInspector] public float PoisonTimeLeft;
     public float CurrentSpeed => Speed * (1f - SlowAmount);
 
     [Header("Summoning")]
@@ -34,6 +37,13 @@ public class Enemy : MonoBehaviour
     public float StunDuration = 1.5f;
 
     private float SummonTimer;
+    private float PoisonTickTimer;
+    private float PoisonToDeal;
+    private Renderer[] Renderers;
+    private MaterialPropertyBlock TintBlock;
+    // Poison is dealt in small steps, so the damage numbers don't show up every frame
+    private const float PoisonTickInterval = 0.5f;
+    private static readonly Color PoisonTint = new Color(0.55f, 0.9f, 0.15f);
     private float StunTimer;
     private CircleIndicator StunPulse;
     private float StunPulseTimeLeft;
@@ -50,6 +60,7 @@ public class Enemy : MonoBehaviour
         Renderer model = GetComponentInChildren<Renderer>();
         AimOffset = model != null ? model.bounds.center - transform.position : Vector3.up * 0.5f;
         Radius = model != null ? model.bounds.extents.x : 0.5f;
+        Renderers = GetComponentsInChildren<Renderer>();
         gameObject.AddComponent<EnemyHealthBar>();
     }
 
@@ -60,6 +71,8 @@ public class Enemy : MonoBehaviour
         NodeIndex = 0;
         SlowAmount = 0f;
         SlowTimeLeft = 0f;
+        // Enemies come back from the pool, nothing of the last life may stay
+        EndPoison();
         SummonTimer = SummonInterval;
         StunTimer = StunInterval;
     }
@@ -78,6 +91,89 @@ public class Enemy : MonoBehaviour
             }
         }
         return 1f;
+    }
+
+    // Stronger poison replaces weaker poison, the same poison only lasts longer. Weaker poison does nothing.
+    public void ApplyPoison(float damagePerSecond, float duration)
+    {
+        if (damagePerSecond > PoisonDamage)
+        {
+            if (PoisonTimeLeft <= 0f)
+            {
+                PoisonTickTimer = PoisonTickInterval;
+                SetTint(true);
+            }
+            PoisonDamage = damagePerSecond;
+            PoisonTimeLeft = duration;
+        }
+        else if (damagePerSecond == PoisonDamage)
+        {
+            PoisonTimeLeft = Mathf.Max(PoisonTimeLeft, duration);
+        }
+    }
+
+    // A poison tower prefers enemies that don't have its poison yet, or only for a short while longer
+    public bool HasPoison(float damagePerSecond)
+    {
+        return PoisonTimeLeft > 1f && PoisonDamage >= damagePerSecond;
+    }
+
+    private void TickPoison(float deltaTime)
+    {
+        if (PoisonTimeLeft <= 0f)
+        {
+            return;
+        }
+
+        float time = Mathf.Min(deltaTime, PoisonTimeLeft);
+        PoisonToDeal += PoisonDamage * time;
+        PoisonTimeLeft -= time;
+        PoisonTickTimer -= time;
+
+        if (PoisonTickTimer <= 0f || PoisonTimeLeft <= 0f)
+        {
+            PoisonTickTimer = PoisonTickInterval;
+            float damage = PoisonToDeal;
+            PoisonToDeal = 0f;
+            GameLoopManager.DamageEnemy(this, damage, DamageType.Poison);
+        }
+
+        if (PoisonTimeLeft <= 0f)
+        {
+            EndPoison();
+        }
+    }
+
+    private void EndPoison()
+    {
+        PoisonDamage = 0f;
+        PoisonTimeLeft = 0f;
+        PoisonToDeal = 0f;
+        SetTint(false);
+    }
+
+    // Green while poisoned. A property block, so the shared material of all enemies stays the same.
+    private void SetTint(bool poisoned)
+    {
+        if (TintBlock == null)
+        {
+            TintBlock = new MaterialPropertyBlock();
+        }
+
+        foreach (Renderer part in Renderers)
+        {
+            if (!poisoned)
+            {
+                part.SetPropertyBlock(null);
+                continue;
+            }
+
+            Color color = Color.Lerp(part.sharedMaterial.color, PoisonTint, 0.6f);
+            part.GetPropertyBlock(TintBlock);
+            TintBlock.SetColor("_BaseColor", color);
+            TintBlock.SetColor("_Color", color);
+            part.SetPropertyBlock(TintBlock);
+        }
     }
 
     // A stronger slow replaces a weaker one, the same slow only refreshes the timer
@@ -106,6 +202,7 @@ public class Enemy : MonoBehaviour
             }
         }
 
+        TickPoison(deltaTime);
         UpdateStunPulse(deltaTime);
 
         // Abilities stop once the enemy reached the end of the path

@@ -7,7 +7,8 @@ public enum DamageType
     Melee,
     Laser,
     Explosion,
-    Collision   // friendly units running into an enemy
+    Collision,  // friendly units running into an enemy
+    Poison      // damage over time, see Enemy.ApplyPoison
 }
 
 [System.Serializable]
@@ -30,6 +31,7 @@ public static class DamageTypes
             case DamageType.Laser: color = "#4DE6FF"; break;
             case DamageType.Explosion: color = "#FF8C33"; break;
             case DamageType.Collision: color = "#7DFF7D"; break;
+            case DamageType.Poison: color = "#B5E61D"; break;
             default: color = "#FFE066"; break;
         }
         return $"<color={color}>{type}</color>";

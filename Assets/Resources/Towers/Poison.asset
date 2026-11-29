@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
+  m_Name: Poison
+  m_EditorClassIdentifier: Assembly-CSharp::TowerData
+  TowerName: Poison Tower
+  TowerPrefab: {fileID: 9006148236759578965, guid: 208f6a962ece45ceb236337807b25a94, type: 3}
+  Cost: 300
+  CoinPrice: 200
+  PlacementTag: CanPlace
+  FootprintRadius: 0.7
+  Upgrades:
+  - Cost: 200
+    Damage: 0
+    Range: 0
+    FireRate: 0
+    Slow: 0
+    FireRateBuff: 0
+    MoneyPerWave: 0
+    SummonInterval: 0
+    PoisonDamage: 2
+    PoisonDuration: 0
+  - Cost: 300
+    Damage: 0
+    Range: 1
+    FireRate: 0
+    Slow: 0
+    FireRateBuff: 0
+    MoneyPerWave: 0
+    SummonInterval: 0
+    PoisonDamage: 0
+    PoisonDuration: 0
+  - Cost: 500
+    Damage: 0
+    Range: 0
+    FireRate: 0
+    Slow: 0
+    FireRateBuff: 0
+    MoneyPerWave: 0
+    SummonInterval: 0
+    PoisonDamage: 3
+    PoisonDuration: 0
+  - Cost: 800
+    Damage: 0
+    Range: 0
+    FireRate: 0.2
+    Slow: 0
+    FireRateBuff: 0
+    MoneyPerWave: 0
+    SummonInterval: 0
+    PoisonDamage: 0
+    PoisonDuration: 1
+  - Cost: 1200
+    Damage: 0
+    Range: 0
+    FireRate: 0
+    Slow: 0
+    FireRateBuff: 0
+    MoneyPerWave: 0
+    SummonInterval: 0
+    PoisonDamage: 4
+    PoisonDuration: 0

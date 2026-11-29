@@ -26,7 +26,8 @@ public enum Sound
     GameOver,
     Win,
     Click,
-    Buy
+    Buy,
+    ShotPoison
 }
 
 // Plays the sound effects and the background music. Made by itself when the game starts and kept when the scene
@@ -152,6 +153,7 @@ public class SoundManager : MonoBehaviour
             case Sound.ShotBullet:
             case Sound.ShotMelee:
             case Sound.ShotBubble:
+            case Sound.ShotPoison:
             case Sound.UnitHit:
             case Sound.EnemyPop:
                 return 0.06f;

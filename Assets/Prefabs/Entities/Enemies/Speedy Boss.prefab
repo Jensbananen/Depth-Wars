@@ -166,3 +166,5 @@ MonoBehaviour:
   Resistances:
   - Type: 1
     Amount: 0.25
+  - Type: 5
+    Amount: 0.2

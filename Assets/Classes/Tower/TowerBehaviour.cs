@@ -26,6 +26,9 @@ public class TowerBehaviour : MonoBehaviour
     // Part of the enemy's speed taken away on a hit, 0.5 = half as fast
     [Range(0f, 1f)] public float SlowAmount = 0f;
     public float SlowDuration = 0f;
+    // Damage per second for PoisonDuration seconds after a hit
+    public float PoisonDamage = 0f;
+    public float PoisonDuration = 0f;
 
     [Header("Support")]
     // Extra fire rate for the other towers in range, 0.1 = 10% faster
@@ -81,7 +84,14 @@ public class TowerBehaviour : MonoBehaviour
         List<string> lines = new List<string>();
         if (Attacks)
         {
-            lines.Add($"Damage: {Damage:0.##} ({DamageTypes.GetColoredName(DamageType)})");
+            if (Damage > 0f)
+            {
+                lines.Add($"Damage: {Damage:0.##} ({DamageTypes.GetColoredName(DamageType)})");
+            }
+            if (PoisonDamage > 0f)
+            {
+                lines.Add($"Poison: {PoisonDamage:0.##}/s for {PoisonDuration:0.##}s ({DamageTypes.GetColoredName(DamageType.Poison)})");
+            }
             lines.Add($"Fire rate: {CurrentFireRate:0.##} /s" + (ReceivedBuff > 0f ? $" (+{ReceivedBuff * 100f:0}%)" : ""));
         }
         if (FireRateBuff > 0f) lines.Add($"Boost: +{FireRateBuff * 100f:0}% fire rate");
@@ -123,6 +133,8 @@ public class TowerBehaviour : MonoBehaviour
         FireRateBuff += upgrade.FireRateBuff;
         MoneyPerWave += upgrade.MoneyPerWave;
         SummonInterval += upgrade.SummonInterval;
+        PoisonDamage += upgrade.PoisonDamage;
+        PoisonDuration += upgrade.PoisonDuration;
         UpgradeCost += upgrade.Cost;
         Level++;
     }
@@ -184,6 +196,8 @@ public class TowerBehaviour : MonoBehaviour
         Enemy best = null;
         float bestScore = float.MinValue;
         float bestTieBreak = float.MinValue;
+        // Poison towers first look at enemies without their poison, so they spread it
+        bool bestFresh = false;
         float rangeSqr = Range * Range;
         Vector3 position = transform.position;
 
@@ -208,11 +222,14 @@ public class TowerBehaviour : MonoBehaviour
                 default: score = progress; break;
             }
 
-            if (score > bestScore || (score == bestScore && progress > bestTieBreak))
+            bool fresh = PoisonDamage <= 0f || !enemy.HasPoison(PoisonDamage);
+            bool better = fresh != bestFresh ? fresh : score > bestScore || (score == bestScore && progress > bestTieBreak);
+            if (best == null || better)
             {
                 best = enemy;
                 bestScore = score;
                 bestTieBreak = progress;
+                bestFresh = fresh;
             }
         }
 
@@ -284,6 +301,10 @@ public class TowerBehaviour : MonoBehaviour
     // The slow tower shoots bubbles, the others sound like their damage type
     private Sound GetShotSound()
     {
+        if (PoisonDamage > 0f)
+        {
+            return Sound.ShotPoison;
+        }
         if (SlowAmount > 0f)
         {
             return Sound.ShotBubble;
@@ -307,6 +328,10 @@ public class TowerBehaviour : MonoBehaviour
         if (SlowAmount > 0f)
         {
             enemy.ApplySlow(SlowAmount, SlowDuration);
+        }
+        if (PoisonDamage > 0f)
+        {
+            enemy.ApplyPoison(PoisonDamage, PoisonDuration);
         }
     }
 

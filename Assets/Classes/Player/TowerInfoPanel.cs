@@ -145,6 +145,8 @@ public class TowerInfoPanel : MonoBehaviour
         if (upgrade.Slow != 0f) parts.Add($"+{upgrade.Slow * 100f:0}% slow");
         if (upgrade.FireRateBuff != 0f) parts.Add($"+{upgrade.FireRateBuff * 100f:0}% boost");
         if (upgrade.MoneyPerWave != 0) parts.Add($"+${upgrade.MoneyPerWave} per wave");
+        if (upgrade.PoisonDamage != 0f) parts.Add($"+{upgrade.PoisonDamage:0.##} poison/s");
+        if (upgrade.PoisonDuration != 0f) parts.Add($"+{upgrade.PoisonDuration:0.##}s poison");
         if (tower.HasUnits && tower.GetUnit(tower.Level + 1) != tower.GetUnit(tower.Level))
         {
             FriendlyUnit unit = tower.GetUnit(tower.Level + 1);
