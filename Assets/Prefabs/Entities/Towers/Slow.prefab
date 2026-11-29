@@ -304,6 +304,6 @@ MonoBehaviour:
   UpgradeCost: 0
   HeadPivot: {fileID: 3589588269974400842}
   TurnSpeed: 720
-  ShotColor: {r: 0.6, g: 0.9, b: 1, a: 1}
-  ShotDuration: 0.05
-  ShotWidth: 0.05
+  ShotColor: {r: 0.28, g: 0.14, b: 0.38, a: 1}
+  ShotDuration: 0.2
+  ShotWidth: 0.16

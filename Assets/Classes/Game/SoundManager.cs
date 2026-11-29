@@ -10,7 +10,7 @@ public enum Sound
     ShotMelee,
     ShotLaser,
     ShotExplosion,
-    ShotBubble,
+    ShotInk,
     UnitHit,
     EnemyPop,
     BossDeath,
@@ -152,7 +152,7 @@ public class SoundManager : MonoBehaviour
         {
             case Sound.ShotBullet:
             case Sound.ShotMelee:
-            case Sound.ShotBubble:
+            case Sound.ShotInk:
             case Sound.ShotPoison:
             case Sound.UnitHit:
             case Sound.EnemyPop:

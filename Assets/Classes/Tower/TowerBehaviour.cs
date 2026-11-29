@@ -298,7 +298,7 @@ public class TowerBehaviour : MonoBehaviour
         ShotTimeLeft = ShotDuration;
     }
 
-    // The slow tower shoots bubbles, the others sound like their damage type
+    // The slow tower (the octopus) squirts ink, the others sound like their damage type
     private Sound GetShotSound()
     {
         if (PoisonDamage > 0f)
@@ -307,7 +307,7 @@ public class TowerBehaviour : MonoBehaviour
         }
         if (SlowAmount > 0f)
         {
-            return Sound.ShotBubble;
+            return Sound.ShotInk;
         }
 
         switch (DamageType)
