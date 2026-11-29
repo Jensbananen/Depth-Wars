@@ -18,6 +18,16 @@ public static class TowerModels
     private static readonly Dictionary<string, string> Models = new Dictionary<string, string>
     {
         { "Basic", "Archerfish" },
+        { "Melee", "Shark" },
+        { "Sniper", "PistolShrimp" },
+        { "Gatling", "Lionfish" },
+        { "Splash", "Pufferfish" },
+        { "Slow", "Octopus" },
+        { "Railgunner", "ElectricEel" },
+        { "Poison", "Jellyfish" },
+        { "Booster", "Dolphin" },
+        { "Farm", "Oyster" },
+        { "Barracks", "SeaAnemone" },
     };
 
     static TowerModels()
@@ -82,11 +92,13 @@ public static class TowerModels
                 return false;
             }
 
-            // The old blocks, and the model of an earlier run
+            // The old blocks (some towers have more than one block in the head), and the model of an earlier run
             DestroyChild(root.transform, "TowerStand");
-            DestroyChild(pivot, "TowerHead");
             DestroyChild(root.transform, BaseName);
-            DestroyChild(pivot, HeadName);
+            while (pivot.childCount > 0)
+            {
+                Object.DestroyImmediate(pivot.GetChild(0).gameObject);
+            }
 
             // Copies keep the rotation the FBX import gave them, the position comes from the prefab
             GameObject newBase = Object.Instantiate(modelBase.gameObject, root.transform, false);

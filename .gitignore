@@ -94,3 +94,4 @@ ignore.conf
 
 # Blender backup files
 *.blend1
+__pycache__/
