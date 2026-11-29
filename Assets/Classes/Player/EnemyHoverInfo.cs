@@ -32,7 +32,7 @@ public class EnemyHoverInfo : MonoBehaviour
             return;
         }
 
-        string enemyName = enemy.name.Replace("(Clone)", "").Trim();
+        string enemyName = string.IsNullOrEmpty(enemy.EnemyName) ? enemy.name.Replace("(Clone)", "").Trim() : enemy.EnemyName;
         TooltipText.text = $"{enemyName}\nHP: {Mathf.CeilToInt(enemy.Health)} / {Mathf.CeilToInt(enemy.MaxHealth)}";
         if (enemy.Resistances != null)
         {

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
   m_Name: Slow
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  TowerName: Slow Tower
+  TowerName: Octopus
   TowerPrefab: {fileID: 9006148236759578965, guid: e3e57082bb664687897ef02e8c29b490, type: 3}
   Cost: 200
   CoinPrice: 100

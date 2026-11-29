@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
   m_Name: Splash
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  TowerName: Splash Tower
+  TowerName: Pufferfish
   TowerPrefab: {fileID: 9006148236759578965, guid: d72a1a2fcb4d4e9ba9a0a525d92cec71, type: 3}
   Cost: 350
   CoinPrice: 200

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
   m_Name: Barracks
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  TowerName: Barracks
+  TowerName: Sea Anemone
   TowerPrefab: {fileID: 9006148236759578965, guid: 9d4c312dbd33446284f69309398b8bbc, type: 3}
   Cost: 350
   CoinPrice: 300

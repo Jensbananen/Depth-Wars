@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
   m_Name: Sniper
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  TowerName: Sniper Tower
+  TowerName: Pistol Shrimp
   TowerPrefab: {fileID: 9006148236759578965, guid: 38320256dfb24bb785077a037113ac32, type: 3}
   Cost: 500
   PlacementTag: CanPlaceClifftower

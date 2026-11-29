@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 public class Enemy : MonoBehaviour
 {
+    // Name shown when the mouse is on the enemy, the name of the GameObject when empty
+    public string EnemyName;
     public int NodeIndex;
     public float MaxHealth;
     public float Health;

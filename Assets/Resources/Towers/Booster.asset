@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
   m_Name: Booster
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  TowerName: Booster Tower
+  TowerName: Dolphin
   TowerPrefab: {fileID: 9006148236759578965, guid: 759afdbfaae24cc58f9cc70f59aa20ac, type: 3}
   Cost: 400
   CoinPrice: 250

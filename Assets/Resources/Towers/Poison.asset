@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ea76e6f4eb14804b9eb8f658bc2cfd7, type: 3}
   m_Name: Poison
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  TowerName: Poison Tower
+  TowerName: Jellyfish
   TowerPrefab: {fileID: 9006148236759578965, guid: 208f6a962ece45ceb236337807b25a94, type: 3}
   Cost: 300
   CoinPrice: 200
