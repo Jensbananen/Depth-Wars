@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3142453797821638669
+--- !u!1 &777944700481773291
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,47 +8,46 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8228288070552218290}
-  - component: {fileID: 7523148145104971361}
-  - component: {fileID: 1826544233037448494}
-  - component: {fileID: 2608710969966413767}
+  - component: {fileID: 5486748797996735575}
+  - component: {fileID: 6953185325890604436}
+  - component: {fileID: 3864825082966517800}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8228288070552218290
+--- !u!4 &5486748797996735575
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3142453797821638669}
+  m_GameObject: {fileID: 777944700481773291}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.4, z: 0}
-  m_LocalScale: {x: 2.8, y: 2.8, z: 2.8}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1958488123294025175}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &7523148145104971361
+--- !u!33 &6953185325890604436
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3142453797821638669}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &1826544233037448494
+  m_GameObject: {fileID: 777944700481773291}
+  m_Mesh: {fileID: -9032557090061056480, guid: 229dc6fbafc24d9459848b323b9a57b5, type: 3}
+--- !u!23 &3864825082966517800
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3142453797821638669}
+  m_GameObject: {fileID: 777944700481773291}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -67,7 +66,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6f8c206574a34e59b92fedfe09cb890e, type: 2}
+  - {fileID: -4006419222088978590, guid: 229dc6fbafc24d9459848b323b9a57b5, type: 3}
+  - {fileID: -7868289318193730372, guid: 229dc6fbafc24d9459848b323b9a57b5, type: 3}
+  - {fileID: -1771736632029673162, guid: 229dc6fbafc24d9459848b323b9a57b5, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -91,6 +92,38 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3142453797821638669
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8228288070552218290}
+  - component: {fileID: 2608710969966413767}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8228288070552218290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3142453797821638669}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.4, z: 0}
+  m_LocalScale: {x: 2.8, y: 2.8, z: 2.8}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1958488123294025175}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &2608710969966413767
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -143,6 +176,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8228288070552218290}
+  - {fileID: 5486748797996735575}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6176744138156928270
@@ -158,9 +192,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   EnemyName: Ghost Net
+  NodeIndex: 0
   MaxHealth: 1500
   Health: 0
-  Speed: 1.0
+  Speed: 1
   ID: 0
   LivesDamage: 20
   MoneyReward: 600
@@ -169,9 +204,13 @@ MonoBehaviour:
     Amount: 0.25
   - Type: 4
     Amount: 0.15
-  SummonIDs:
-  - 9
-  - 7
-  - 6
+  SlowAmount: 0
+  SlowTimeLeft: 0
+  PoisonDamage: 0
+  PoisonTimeLeft: 0
+  SummonIDs: 090000000700000006000000i
   SummonCount: 1
   SummonInterval: 20
+  StunInterval: 0
+  StunRadius: 6
+  StunDuration: 1.5

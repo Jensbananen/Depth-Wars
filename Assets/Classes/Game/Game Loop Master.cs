@@ -590,12 +590,22 @@ public struct MoveEnemiesJob : IJobParallelForTransform
     public NativeArray<int> NodeIndex;
  
     public float deltaTime;
+    // Degrees per second an enemy turns to face the way it walks, so the corners of the path look smooth
+    private const float TurnSpeed = 540f;
 
     public void Execute (int index, TransformAccess Transform)
     {
         if(NodeIndex[index] < NodePositions.Length)
         {
             Vector3 PositionToMoveTo = NodePositions[NodeIndex[index]];
+
+            Vector3 Direction = PositionToMoveTo - Transform.position;
+            Direction.y = 0f;
+            if (Direction.sqrMagnitude > 0.0001f)
+            {
+                Transform.rotation = Quaternion.RotateTowards(Transform.rotation, Quaternion.LookRotation(Direction), TurnSpeed * deltaTime);
+            }
+
             Transform.position = Vector3.MoveTowards(Transform.position, PositionToMoveTo, EnemySpeed[index] * deltaTime);
 
             if(Transform.position == PositionToMoveTo)

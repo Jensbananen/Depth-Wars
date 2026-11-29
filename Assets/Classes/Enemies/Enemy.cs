@@ -71,6 +71,13 @@ public class Enemy : MonoBehaviour
         Health = MaxHealth;
         transform.position = GameLoopManager.NodePositions[0];
         NodeIndex = 0;
+        // Facing the first part of the path, enemies from the pool still look the way they walked last time
+        Vector3 firstStep = GameLoopManager.NodePositions.Length > 1 ? GameLoopManager.NodePositions[1] - GameLoopManager.NodePositions[0] : Vector3.forward;
+        firstStep.y = 0f;
+        if (firstStep.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.LookRotation(firstStep);
+        }
         SlowAmount = 0f;
         SlowTimeLeft = 0f;
         // Enemies come back from the pool, nothing of the last life may stay
