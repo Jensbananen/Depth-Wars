@@ -1,10 +1,15 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+
+// Puts enemies in the game and takes them out again. Dead enemies aren't destroyed but turned off
+// and kept in a pool per enemy type, the next spawn of that type reuses them (object pooling).
 public class EntitySummoner : MonoBehaviour
 {
+    // Every enemy on the map right now, and their transforms for the MoveEnemiesJob
     public static List<Enemy> EnemiesInGame;
     public static List<Transform> EnemiesInGameTransform;
+    // Prefab and pool of turned off enemies per EnemyID
     public static Dictionary<int, GameObject> EnemyPrefabs;
     public static Dictionary<int, Queue<Enemy>> EnemyObjectPools;
 

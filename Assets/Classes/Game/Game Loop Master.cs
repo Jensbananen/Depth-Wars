@@ -5,6 +5,11 @@ using UnityEngine;
 using UnityEngine.Jobs;
 using Unity.Jobs;
 
+// The heart of the game, on the GameMaster object. Keeps the money, lives and waves, and runs the
+// game loop: every frame it spawns enemies, moves them with a job, lets the towers shoot, applies
+// effects and damage, moves the friendly units, removes dead enemies and checks if the wave is over.
+// Damage, spawns and removals are put in queues first and handled at a fixed step of the frame,
+// so the list of enemies never changes while the game loops over it.
 public class GameLoopManager : MonoBehaviour
 {
     public static Vector3[] NodePositions;

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// Which enemy in range a tower shoots at, the player can change it in the tower panel
 public enum TargetMode
 {
     First,      // furthest along the path
@@ -9,6 +10,9 @@ public enum TargetMode
     Closest     // nearest to the tower
 }
 
+// On every tower prefab. Holds the stats of the tower, picks a target, turns its head to it and shoots.
+// Support towers don't shoot but boost other towers, give money every wave or send friendly units.
+// Tick() is called by the GameLoopManager every frame, upgrades add the values of TowerData.Upgrades.
 public class TowerBehaviour : MonoBehaviour
 {
     // Set by TowerPlacement when the tower is placed
